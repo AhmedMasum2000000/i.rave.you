@@ -3,7 +3,9 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { bnLang } from "./lang.mjs";
-const origin = "https://iraveyou.online";
+const origin = "https://ahmedmasum2000000.github.io/i.rave.you";
+/** A page address as a path inside dist/: the site lives in a folder of its host. */
+const sitePath = (url) => new URL(url).pathname.replace(new URL(origin).pathname, "");
 const walk = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(resolve(dir, d.name)) : [resolve(dir, d.name)]));
 const root = resolve("dist");
 const sitemap = readFileSync(resolve(root, "sitemap.xml"), "utf8");
@@ -13,7 +15,7 @@ assert.equal(new Set(urls).size, urls.length);
 const titles = new Set();
 for (const url of urls) {
   assert.ok(url.startsWith(origin + "/") && !url.includes("#"));
-  const pathname = new URL(url).pathname;
+  const pathname = sitePath(url);
   const html = readFileSync(
     resolve(root, "." + pathname, "index.html"),
     "utf8",
@@ -27,7 +29,7 @@ for (const url of urls) {
   assert.ok(title && !titles.has(title));
   titles.add(title);
   assert.ok(/<meta name="description" content="[^"\n]+"/.test(html));
-  assert.ok(!html.includes("https://ahmedmasum2000000.github.io/i.rave.you/"));
+  assert.ok(!html.includes("iraveyou.online"), `retired domain in ${url}`);
   for (const match of html.matchAll(
     /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g,
   )) {
@@ -37,7 +39,7 @@ for (const url of urls) {
   for (const match of html.matchAll(/(?:href|src)="([^"#]+)"/g)) {
     if (/^(https?:|mailto:|data:)/.test(match[1])) continue;
     const link = new URL(match[1], url);
-    let path = resolve(root, "." + decodeURIComponent(link.pathname));
+    let path = resolve(root, "." + decodeURIComponent(sitePath(link)));
     if (link.pathname.endsWith("/")) path = resolve(path, "index.html");
     assert.ok(existsSync(path), `missing ${match[1]} from ${url}`);
   }
@@ -117,7 +119,7 @@ for (const path of ["acnd-7q4x2k", "apurba-9m1v8t", "ash-army-3k8w5n"]) {
 }
 assert.match(
   readFileSync(resolve(root, "robots.txt"), "utf8"),
-  /Sitemap: https:\/\/iraveyou\.online\/sitemap\.xml/,
+  /Sitemap: https:\/\/ahmedmasum2000000\.github\.io\/i\.rave\.you\/sitemap\.xml/,
 );
 console.log(
   "PASS identity credits, 21-track list, clean interactive artist routes, script-free discovery pages, private pitch exclusions and sitemap reference",
@@ -125,16 +127,16 @@ console.log(
 
 // Check the published cluster, including related links and in-page references.
 const journalUrls = urls.filter((url) =>
-  new URL(url).pathname.startsWith("/journal/"),
+  sitePath(url).startsWith("/journal/"),
 );
 assert.equal(journalUrls.length, 12);
 const articleUrls = journalUrls.filter(
-  (url) => new URL(url).pathname !== "/journal/",
+  (url) => sitePath(url) !== "/journal/",
 );
 const graph = new Map();
 for (const url of articleUrls) {
   const html = readFileSync(
-    resolve(root, "." + new URL(url).pathname, "index.html"),
+    resolve(root, "." + sitePath(url), "index.html"),
     "utf8",
   );
   assert.equal([...html.matchAll(/<h1\b/g)].length, 1);
@@ -218,7 +220,7 @@ for (const url of [
   ),
 ]) {
   const html = readFileSync(
-    resolve(root, "." + new URL(url).pathname, "index.html"),
+    resolve(root, "." + sitePath(url), "index.html"),
     "utf8",
   );
   assert.match(
@@ -290,7 +292,7 @@ console.log(
     assert.match(privacy, /The site currently runs no analytics/);
     assert.deepEqual(tagged, [], "no analytics while no Measurement ID is set");
   }
-  console.log(`PASS legal pages: iraveyou.online, contact, licensing statement, analytics notice (${ga4 ? "GA4 on" : "no analytics"})`);
+  console.log(`PASS legal pages: contact, licensing statement, analytics notice (${ga4 ? "GA4 on" : "no analytics"})`);
 }
 
 // The privacy notice names the embedded Mixcloud player; legal pages share like the rest of the site.

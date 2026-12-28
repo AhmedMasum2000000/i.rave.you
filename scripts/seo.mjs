@@ -4,7 +4,7 @@ import { createPosts, PUBLICATION_DATE } from "../content/posts.mjs";
 import { bnLang } from "./lang.mjs";
 import { catalogue, credited, homeExtraGraph, homeFeed, releaseRecording } from "./home.mjs";
 /** Static discovery pages share the portfolio's facts and verified music URLs. */
-export const ORIGIN = "https://iraveyou.online";
+export const ORIGIN = "https://ahmedmasum2000000.github.io/i.rave.you";
 const esc = (s) =>
   String(s).replace(
     /[&<>"']/g,

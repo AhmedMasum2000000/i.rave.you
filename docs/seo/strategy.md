@@ -1,5 +1,7 @@
 # I Rave You: search visibility audit and growth plan
 
+> Update, 28 December 2026: `iraveyou.online` is retired. The canonical site is https://ahmedmasum2000000.github.io/i.rave.you/ and the domain steps below no longer apply.
+
 Audit date: 28 October 2026 (Asia/Dhaka). Primary domain: https://iraveyou.online/.
 
 ## Scope and evidence limits
