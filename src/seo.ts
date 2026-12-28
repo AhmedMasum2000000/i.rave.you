@@ -1,7 +1,7 @@
 import type { ArtistId } from "./data";
 import { PAGE_META } from "./meta";
 
-const ORIGIN = "https://iraveyou.online";
+const ORIGIN = "https://ahmedmasum2000000.github.io/i.rave.you";
 /**
  * Moving between app pages without a reload: give the document the same
  * title, description and self-referencing canonical its static file has.
