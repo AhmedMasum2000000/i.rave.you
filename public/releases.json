@@ -2,6 +2,20 @@
   "about": "The releases the player bar's release button can point to. scripts/releases.mjs adds new ones from Apple Music on its own (every 30 minutes, via .github/workflows/releases.yml). Entries marked \"source\": \"manual\" are never overwritten: add one by hand for a pre-save or a smart link. Fields: title, artists, date (ISO 8601 with offset; the moment it is out), url (where Listen goes), presave (optional: where the button goes before the date), cover (path under public/ or https URL), label, genre.",
   "releases": [
     {
+      "id": "nachnede",
+      "title": "Nachnede",
+      "artists": "অপূর্ব & ACND",
+      "for": [
+        "acnd",
+        "apurba"
+      ],
+      "date": "2027-01-15T08:00:00Z",
+      "url": "https://music.apple.com/us/album/nachnede-single/6845105366",
+      "cover": "img/releases/6845105366.webp",
+      "apple": 6845105366,
+      "source": "apple"
+    },
+    {
       "id": "slowly-slowly",
       "title": "SLOWLY SLOWLY",
       "artists": "Ash Army, ACND & Hridnic",
